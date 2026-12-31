@@ -1,5 +1,8 @@
+#import <Foundation/Foundation.h>
 #import <AVFoundation/AVFoundation.h>
 #import <pthread.h>
+#import <stdint.h>
+#import <stdbool.h>
 #import <string.h>
 
 struct pcm_stream_player {
@@ -17,6 +20,36 @@ struct pcm_stream_player {
     pthread_mutex_t buffer_lock;
     bool is_running;
 };
+
+typedef struct pcm_stream_player pcm_stream_player_t;
+
+struct pcm_stream_player {
+    AVAudioEngine *audio_engine;
+    AVAudioSourceNode *source_node;
+    AVAudioFormat *output_format;
+
+    uint8_t *ring_buffer;
+    size_t buffer_capacity;
+    size_t read_index;
+    size_t write_index;
+    size_t available_bytes;
+    uint32_t channels;
+
+    pthread_mutex_t buffer_lock;
+    bool is_running;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+pcm_stream_player_t *play_pcm(double sample_rate, uint32_t channels);
+size_t pcm_stream_write(pcm_stream_player_t *player, const void *pcm_bytes, size_t byte_count);
+void pcm_stream_stop(pcm_stream_player_t *player);
+
+#ifdef __cplusplus
+}
+#endif
 
 static size_t ring_buffer_read_int16_to_float(pcm_stream_player_t *player,
                                             float *out_channels[],
