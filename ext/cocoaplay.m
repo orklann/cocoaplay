@@ -23,22 +23,6 @@ struct pcm_stream_player {
 
 typedef struct pcm_stream_player pcm_stream_player_t;
 
-struct pcm_stream_player {
-    AVAudioEngine *audio_engine;
-    AVAudioSourceNode *source_node;
-    AVAudioFormat *output_format;
-
-    uint8_t *ring_buffer;
-    size_t buffer_capacity;
-    size_t read_index;
-    size_t write_index;
-    size_t available_bytes;
-    uint32_t channels;
-
-    pthread_mutex_t buffer_lock;
-    bool is_running;
-};
-
 #ifdef __cplusplus
 extern "C" {
 #endif
