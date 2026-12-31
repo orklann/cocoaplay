@@ -26,7 +26,7 @@ module Cocoaplay
     def stop : Nil
       return if @player.null?
       Native.pcm_stream_stop(@player)
-      @player = Native::PcmStreamPlayer.null
+      @player = Pointer(Void).null.as(Native::PcmStreamPlayer)
     end
 
     def finalize
