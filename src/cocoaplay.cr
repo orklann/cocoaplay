@@ -1,4 +1,4 @@
-@[Link(ldflags: "-fobjc-arc -framework Foundation -framework AVFoundation #{__DIR__}/../ext/cocoaplay.m")]
+@[Link(ldflags: "-framework Foundation -framework AVFoundation #{__DIR__}/../ext/cocoaplay.m")]
 lib Native
   type PcmStreamPlayer = Void*
 
